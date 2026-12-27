@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>MALKUZS | Premium Clothing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.cart{border:0;background:none;font-size:16px}
+.hero{background:#171717;color:white;padding:65px 22px;text-align:center}
+.hero small{letter-spacing:4px;color:#bbb}
+.hero h1{font-size:43px;letter-spacing:2px;margin:20px 0}
+.hero p{color:#ccc;line-height:1.6}
+.btn{display:inline-block;background:white;color:black;padding:14px 25px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:28px 18px}
+h2{text-align:center;letter-spacing:2px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.product img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee}
+.product h3{font-size:14px}
+.price{font-weight:bold}
+.product button{width:100%;padding:12px;background:#111;color:white;border:0}
+footer{background:#111;color:white;text-align:center;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MALKUZS</div>
+<button class="cart" onclick="alert('Your shopping cart')">CART (0)</button>
+</header>
+<div class="hero">
+<small>PREMIUM OUTDOOR COLLECTION</small>
+<h1>WEAR YOUR<br>IDENTITY.</h1>
+<p>Discover premium everyday essentials.<br>Designed for those who stand apart.</p>
+<a href="#shop" class="btn">SHOP COLLECTION</a>
+</div>
+<section id="shop">
+<h2>NEW ARRIVALS</h2>
+<div class="products">
+<div class="product">
+<img src="https://placehold.co/400x520/222222/ffffff?text=MALKUZS+BLACK" alt="Black T-shirt">
+<h3>Classic Black T-Shirt</h3>
+<p class="price">₹599</p>
+<button onclick="addCart()">ADD TO CART</button>
+</div>
+<div class="product">
+<img src="https://placehold.co/400x520/e5e5e5/111111?text=MALKUZS+WHITE" alt="White T-shirt">
+<h3>Classic White T-Shirt</h3>
+<p class="price">₹599</p>
+<button onclick="addCart()">ADD TO CART</button>
+</div>
+</div>
+</section>
+<footer>
+<h2>MALKUZS</h2>
+<p>PREMIUM EVERYDAY WEAR</p>
+<p>© 2026 MALKUZS. ALL RIGHTS RESERVED.</p>
+</footer>
+<script>
+let count=0;
+function addCart(){
+count++;
+document.querySelector('.cart').textContent='CART ('+count+')';
+alert('Product added to cart!');
+}
+</script>
+</body>
+</html>
