@@ -4,22 +4,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MALKUZS Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;background:#111;color:white;padding:25px}
+body{font-family:Arial;background:#111;color:white;padding:20px}
 h1{text-align:center;letter-spacing:3px}
-.card{background:#222;padding:20px;margin-top:20px;border-radius:10px}
-button{background:white;color:black;padding:12px 20px;border:0;margin-top:15px}
+.card{background:#222;padding:18px;margin:15px 0;border-radius:10px}
+input{width:95%;padding:12px;margin:7px 0}
+button{padding:12px;margin:5px;border:0;cursor:pointer}
+.primary{background:white;color:black}
+.danger{background:#b00020;color:white}
 </style>
 </head>
 <body>
 
 <h1>MALKUZS ADMIN</h1>
 
-<div class="card">
-<h2>Admin Dashboard</h2>
-<p>Welcome to MALKUZS Store Management.</p>
-<p>Admin authentication setup is in progress.</p>
+<div class="card" id="login">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button class="primary" onclick="loginAdmin()">LOGIN</button>
+<p id="message"></p>
 </div>
 
+<div id="dashboard" style="display:none">
+
+<div class="card">
+<h2>Product Management</h2>
+<input id="name" placeholder="Product Name">
+<input id="price" type="number" placeholder="Price">
+<input id="image" placeholder="Image URL (optional)">
+<button class="primary" onclick="saveProduct()">SAVE PRODUCT</button>
+<button onclick="logout()">LOGOUT</button>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h2>Products</h2>
+<div id="products">Loading...</div>
+</div>
+
+</div>
+
+<script>
+const db = window.supabase.createClient(
+"https://bieljajjxzmauxndpznb.supabase.co",
+"sb_publishable_oNmwVy9AdacIMqpKTYKOtw_hy44HCko"
+);
+
+let editingId = null;
+
+async function loginAdmin(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+if(email.toLowerCase()!=="malkuzsofficial@gmail.com"){
+document.getElementById("message").textContent="Access denied";
+return;
+}
+
+const {error}=await db.auth.signInWithPassword({email,password});
+
+if(error){
+document.getElementById("message").textContent=error.message;
+return;
+}
+
+showDashboard();
+}
+
+async function showDashboard(){
+const {data:{user}}=await db.auth.getUser();
+
+if(!user || user.email.toLowerCase()!=="malkuzsofficial@gmail.com"){
+document.getElementById("message").textContent="Admin access denied";
+return;
+}
+
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+loadProducts();
+}
+
+async function loadProducts(){
+const {data,error}=await db.from("products").select("*").order("id");
+
+if(error){
+document.getElementById("products").textContent=error.message;
+return;
+}
+
+document.getElementById("products").innerHTML=data.map(p=>`
+<div class="card">
+<h3>${escapeHTML(p.name)}</h3>
+<p>₹${p.price}</p>
+<button onclick="editProduct(${p.id})">EDIT</button>
+<button class="danger" onclick="deleteProduct(${p.id})">DELETE</button>
+</div>
+`).join("");
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function saveProduct(){
+const name=document.getElementById("name").value.trim();
+const price=Number(document.getElementById("price").value);
+const image=document.getElementById("image").value.trim();
+
+if(!name || !Number.isFinite(price) || price<=0){
+alert("Enter a product name and valid price");
+return;
+}
+
+let result;
+
+if(editingId){
+result=await db.from("products").update({name,price,image_url:image||null}).eq("id",editingId);
+}else{
+result=await db.from("products").insert({name,price,image_url:image||null});
+}
+
+if(result.error){
+document.getElementById("status").textContent=result.error.message;
+return;
+}
+
+editingId=null;
+document.getElementById("name").value="";
+document.getElementById("price").value="";
+document.getElementById("image").value="";
+document.getElementById("status").textContent="Saved successfully";
+loadProducts();
+}
+
+async function editProduct(id){
+const {data,error}=await db.from("products").select("*").eq("id",id).single();
+if(error){alert(error.message);return;}
+editingId=id;
+document.getElementById("name").value=data.name;
+document.getElementById("price").value=data.price;
+document.getElementById("image").value=data.image_url||"";
+window.scrollTo(0,0);
+}
+
+async function deleteProduct(id){
+if(!confirm("Delete this product?"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){alert(error.message);return;}
+loadProducts();
+}
+
+async function logout(){
+await db.auth.signOut();
+location.reload();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+if(session) showDashboard();
+});
+
+</script>
 </body>
 </html>
