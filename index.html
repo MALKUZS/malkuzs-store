@@ -197,6 +197,7 @@ async function orderWhatsApp(product, price, sizeId) {
     return;
   }
 
+  
   const { error } = await supabaseClient
     .from("orders")
     .insert({
@@ -214,6 +215,7 @@ async function orderWhatsApp(product, price, sizeId) {
   }
 
   whatsappTab.location.href = whatsappURL;
+
 }
 
 
