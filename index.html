@@ -149,7 +149,7 @@ async function adminLogin() {
 
   message.textContent = "Login successful!";
 }
-
+;
 async function orderWhatsApp(product, price, sizeId) {
   const size = document.getElementById(sizeId).value;
 
@@ -177,6 +177,26 @@ async function orderWhatsApp(product, price, sizeId) {
     return;
   }
 
+  const whatsappMessage =
+    "Hello MALKUZS!\n\n" +
+    "Customer: " + customerName + "\n" +
+    "Phone: " + phone + "\n" +
+    "Product: " + product + "\n" +
+    "Size: " + size + "\n" +
+    "Price: Rs." + price + "\n\n" +
+    "Please confirm my order.";
+
+  const whatsappURL =
+    "https://wa.me/919539272225?text=" +
+    encodeURIComponent(whatsappMessage);
+
+  const whatsappTab = window.open("about:blank", "_blank");
+
+  if (!whatsappTab) {
+    alert("Please allow pop-ups in Safari.");
+    return;
+  }
+
   const { error } = await supabaseClient
     .from("orders")
     .insert({
@@ -188,24 +208,14 @@ async function orderWhatsApp(product, price, sizeId) {
     });
 
   if (error) {
+    whatsappTab.close();
     alert("Order save failed: " + error.message);
     return;
   }
 
-  const message =
-    "Hello MALKUZS!\n\n" +
-    "Customer: " + customerName + "\n" +
-    "Phone: " + phone + "\n" +
-    "Product: " + product + "\n" +
-    "Size: " + size + "\n" +
-    "Price: Rs." + price + "\n\n" +
-    "Please confirm my order.";
+  whatsappTab.location.href = whatsappURL;
+}
 
-  window.open(
-    "https://wa.me/919539272225?text=" +
-    encodeURIComponent(message),
-    "_blank"
-  );
 }
 
 
