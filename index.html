@@ -158,11 +158,47 @@ async function orderWhatsApp(product, price, sizeId) {
     return;
   }
 
+  const customerName = prompt("Enter your full name:");
+  if (!customerName || customerName.trim().length < 2) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  const customerPhone = prompt("Enter your phone number:");
+  if (!customerPhone) {
+    alert("Please enter your phone number.");
+    return;
+  }
+
+  const phone = customerPhone.replace(/\D/g, "");
+
+  if (phone.length < 10 || phone.length > 15) {
+    alert("Please enter a valid phone number.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .insert({
+      customer_name: customerName.trim(),
+      customer_phone: phone,
+      product_name: product,
+      size: size,
+      price: Number(price)
+    });
+
+  if (error) {
+    alert("Order save failed: " + error.message);
+    return;
+  }
+
   const message =
     "Hello MALKUZS!\n\n" +
+    "Customer: " + customerName + "\n" +
+    "Phone: " + phone + "\n" +
     "Product: " + product + "\n" +
     "Size: " + size + "\n" +
-    "Price: ₹" + price + "\n\n" +
+    "Price: Rs." + price + "\n\n" +
     "Please confirm my order.";
 
   window.open(
@@ -171,6 +207,8 @@ async function orderWhatsApp(product, price, sizeId) {
     "_blank"
   );
 }
+
+
 </script>
 </body>
 </html>
