@@ -37,6 +37,9 @@ footer{background:#111;color:white;text-align:center;padding:30px;font-size:12px
 <header>
 <div class="logo">MALKUZS</div>
 <button class="cart" onclick="alert('Your shopping cart')">CART (0)</button>
+  <button onclick="document.getElementById('adminLogin').style.display='block'">
+ADMIN LOGIN
+</button>
 </header>
 <div class="hero">
 <small>PREMIUM OUTDOOR COLLECTION</small>
@@ -92,34 +95,81 @@ ORDER ON WHATSAPP
 </div>
 </div>
 </section>
+  <div id="adminLogin" style="display:none;padding:25px;text-align:center">
+<h2>MALKUZS ADMIN LOGIN</h2>
+
+<input id="adminEmail" type="email"
+placeholder="Admin Email">
+
+<input id="adminPassword" type="password"
+placeholder="Password">
+
+<button onclick="adminLogin()">LOGIN</button>
+
+<button onclick="document.getElementById('adminLogin').style.display='none'">
+CLOSE
+</button>
+
+<p id="loginMessage"></p>
+</div>
 <footer>
 <h2>MALKUZS</h2>
 <p>PREMIUM EVERYDAY WEAR</p>
 <p>© 2026 MALKUZS. ALL RIGHTS RESERVED.</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-function orderWhatsApp(product, price, sizeId){
+const SUPABASE_URL = "https://bieljajjxzmauxndpznb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_oNmwVy9AdacIMqpKTYKOtw_hy44HCko";
 
-const size = document.getElementById(sizeId).value;
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-if(!size){
-alert("Please select your size!");
-return;
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  const message = document.getElementById("loginMessage");
+
+  if (email.toLowerCase() !== "malkuzsofficial@gmail.com") {
+    message.textContent = "Admin access denied";
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Login successful!";
 }
 
-const phone = "919539272225";
+async function orderWhatsApp(product, price, sizeId) {
+  const size = document.getElementById(sizeId).value;
 
-const message =
-"Hello MALKUZS!\n\n" +
-"Product: " + product + "\n" +
-"Size: " + size + "\n" +
-"Price: ₹" + price + "\n\n" +
-"Please confirm my order.";
+  if (!size) {
+    alert("Please select your size!");
+    return;
+  }
 
-const url = "https://wa.me/" + phone +
-"?text=" + encodeURIComponent(message);
+  const message =
+    "Hello MALKUZS!\n\n" +
+    "Product: " + product + "\n" +
+    "Size: " + size + "\n" +
+    "Price: ₹" + price + "\n\n" +
+    "Please confirm my order.";
 
-window.open(url, "_blank");
+  window.open(
+    "https://wa.me/919539272225?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
 }
 </script>
 </body>
