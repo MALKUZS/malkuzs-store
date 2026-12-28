@@ -62,13 +62,33 @@ footer{background:#111;color:white;text-align:center;padding:30px;font-size:12px
 <img src="https://placehold.co/400x520/222222/ffffff?text=MALKUZS+BLACK" alt="Black T-shirt">
 <h3>Classic Black T-Shirt</h3>
 <p class="price">₹599</p>
-<button onclick="addCart()">ADD TO CART</button>
+<select id="blackSize">
+<option value="">Select Size</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+</select>
+
+<button onclick="orderWhatsApp('Classic Black T-Shirt',599,'blackSize')">
+ORDER ON WHATSAPP
+</button>
 </div>
 <div class="product">
 <img src="https://placehold.co/400x520/e5e5e5/111111?text=MALKUZS+WHITE" alt="White T-shirt">
 <h3>Classic White T-Shirt</h3>
 <p class="price">₹599</p>
-<button onclick="addCart()">ADD TO CART</button>
+<select id="whiteSize">
+<option value="">Select Size</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+</select>
+
+<button onclick="orderWhatsApp('Classic White T-Shirt',599,'whiteSize')">
+ORDER ON WHATSAPP
+</button>
 </div>
 </div>
 </section>
@@ -78,11 +98,28 @@ footer{background:#111;color:white;text-align:center;padding:30px;font-size:12px
 <p>© 2026 MALKUZS. ALL RIGHTS RESERVED.</p>
 </footer>
 <script>
-let count=0;
-function addCart(){
-count++;
-document.querySelector('.cart').textContent='CART ('+count+')';
-alert('Product added to cart!');
+function orderWhatsApp(product, price, sizeId){
+
+const size = document.getElementById(sizeId).value;
+
+if(!size){
+alert("Please select your size!");
+return;
+}
+
+const phone = "919539272225";
+
+const message =
+"Hello MALKUZS!\n\n" +
+"Product: " + product + "\n" +
+"Size: " + size + "\n" +
+"Price: ₹" + price + "\n\n" +
+"Please confirm my order.";
+
+const url = "https://wa.me/" + phone +
+"?text=" + encodeURIComponent(message);
+
+window.open(url, "_blank");
 }
 </script>
 </body>
