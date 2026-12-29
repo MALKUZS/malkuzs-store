@@ -48,81 +48,11 @@ ADMIN LOGIN
 <a href="#shop" class="btn">SHOP COLLECTION</a>
 </div>
   
-<section class="gallery">
-<h2>OUR COLLECTION</h2>
-<div class="products">
-
-<div class="product">
-<img src="IMG_2610.jpeg" alt="Clean Black T-Shirt">
-<h3>Clean Black T-Shirt</h3>
-<p class="price">₹599</p>
-<select id="cleanBlackSize">
-<option value="">Select Size</option>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-</select>
-<button onclick="orderWhatsApp('Clean Black T-Shirt',599,'cleanBlackSize')">
-ORDER ON WHATSAPP
-</button>
-</div>
-
-<div class="product">
-<img src="IMG_2611.jpeg" alt="Clean White T-Shirt">
-<h3>Clean White T-Shirt</h3>
-<p class="price">₹599</p>
-<select id="cleanWhiteSize">
-<option value="">Select Size</option>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-</select>
-<button onclick="orderWhatsApp('Clean White T-Shirt',599,'cleanWhiteSize')">
-ORDER ON WHATSAPP
-</button>
-</div>
-
-</div>
-</section>
-
-<section id="shop">
-<h2>NEW ARRIVALS</h2>
-<div class="products">
-<div class="product">
-<img src="https://placehold.co/400x520/222222/ffffff?text=MALKUZS+BLACK" alt="Black T-shirt">
-<h3>Classic Black T-Shirt</h3>
-<p class="price">₹599</p>
-<select id="blackSize">
-<option value="">Select Size</option>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-</select>
-
-<button onclick="orderWhatsApp('Classic Black T-Shirt',599,'blackSize')">
-ORDER ON WHATSAPP
-</button>
-</div>
-<div class="product">
-<img src="https://placehold.co/400x520/e5e5e5/111111?text=MALKUZS+WHITE" alt="White T-shirt">
-<h3>Classic White T-Shirt</h3>
-<p class="price">₹599</p>
-<select id="whiteSize">
-<option value="">Select Size</option>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
-</select>
-
-<button onclick="orderWhatsApp('Classic White T-Shirt',599,'whiteSize')">
-ORDER ON WHATSAPP
-</button>
-</div>
-</div>
+<section class="gallery" id="shop">
+  <h2>OUR COLLECTION</h2>
+  <div class="products" id="productList">
+    <p>Loading products...</p>
+  </div>
 </section>
   <div id="adminLogin" style="display:none;padding:25px;text-align:center">
 <h2>MALKUZS ADMIN LOGIN</h2>
