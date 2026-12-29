@@ -48,10 +48,17 @@ ADMIN LOGIN
 <a href="#shop" class="btn">SHOP COLLECTION</a>
 </div>
   
-<section class="gallery" id="shop">
+<section class="gallery">
   <h2>OUR COLLECTION</h2>
-  <div class="products" id="productList">
-    <p>Loading products...</p>
+  <div class="products" id="collectionList">
+    <p>Loading collection...</p>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>NEW ARRIVALS</h2>
+  <div class="products" id="newArrivalsList">
+    <p>Loading new arrivals...</p>
   </div>
 </section>
   <div id="adminLogin" style="display:none;padding:25px;text-align:center">
@@ -177,7 +184,8 @@ async function orderWhatsApp(product, price, sizeId) {
 
 }
 async function loadProducts() {
-  const list = document.getElementById("productList");
+  const collection = document.getElementById("collectionList");
+  const arrivals = document.getElementById("newArrivalsList");
 
   const { data, error } = await supabaseClient
     .from("products")
@@ -185,23 +193,20 @@ async function loadProducts() {
     .order("id");
 
   if (error) {
-    list.textContent = "Products loading failed: " + error.message;
+    collection.textContent = error.message;
+    arrivals.textContent = error.message;
     return;
   }
 
-  list.innerHTML = "";
+  collection.innerHTML = "";
+  arrivals.innerHTML = "";
 
-  if (!data || data.length === 0) {
-    list.textContent = "No products available.";
-    return;
-  }
-
-  data.forEach(product => {
+  function showProduct(product, container) {
     const card = document.createElement("div");
     card.className = "product";
 
     const img = document.createElement("img");
-    img.src = product.image_url || "https://placehold.co/400x520/222222/ffffff?text=MALKUZS";
+    img.src = product.image_url || "https://placehold.co/400x520";
     img.alt = product.name;
 
     const name = document.createElement("h3");
@@ -211,33 +216,33 @@ async function loadProducts() {
     price.className = "price";
     price.textContent = "₹" + product.price;
 
-    const select = document.createElement("select");
-    select.id = "productSize" + product.id;
+    const size = document.createElement("select");
+    size.id = "size" + product.id;
 
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "Select Size";
-    select.appendChild(first);
+    size.innerHTML = '<option value="">Select Size</option>';
 
-    (product.sizes || ["S", "M", "L", "XL"]).forEach(size => {
+    (product.sizes || ["S", "M", "L", "XL"]).forEach(s => {
       const option = document.createElement("option");
-      option.value = size;
-      option.textContent = size;
-      select.appendChild(option);
+      option.value = s;
+      option.textContent = s;
+      size.appendChild(option);
     });
 
     const button = document.createElement("button");
     button.textContent = "ORDER ON WHATSAPP";
-    button.addEventListener("click", () => {
-      orderWhatsApp(
-        product.name,
-        product.price,
-        select.id
-      );
-    });
+    button.onclick = () =>
+      orderWhatsApp(product.name, product.price, size.id);
 
-    card.append(img, name, price, select, button);
-    list.appendChild(card);
+    card.append(img, name, price, size, button);
+    container.appendChild(card);
+  }
+
+  data.forEach(product => {
+    if (product.name.startsWith("Clean")) {
+      showProduct(product, collection);
+    } else {
+      showProduct(product, arrivals);
+    }
   });
 }
 
