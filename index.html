@@ -176,7 +176,72 @@ async function orderWhatsApp(product, price, sizeId) {
   whatsappTab.location.href = whatsappURL;
 
 }
+async function loadProducts() {
+  const list = document.getElementById("productList");
 
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .order("id");
+
+  if (error) {
+    list.textContent = "Products loading failed: " + error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    list.textContent = "No products available.";
+    return;
+  }
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.image_url || "https://placehold.co/400x520/222222/ffffff?text=MALKUZS";
+    img.alt = product.name;
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.className = "price";
+    price.textContent = "₹" + product.price;
+
+    const select = document.createElement("select");
+    select.id = "productSize" + product.id;
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Select Size";
+    select.appendChild(first);
+
+    (product.sizes || ["S", "M", "L", "XL"]).forEach(size => {
+      const option = document.createElement("option");
+      option.value = size;
+      option.textContent = size;
+      select.appendChild(option);
+    });
+
+    const button = document.createElement("button");
+    button.textContent = "ORDER ON WHATSAPP";
+    button.addEventListener("click", () => {
+      orderWhatsApp(
+        product.name,
+        product.price,
+        select.id
+      );
+    });
+
+    card.append(img, name, price, select, button);
+    list.appendChild(card);
+  });
+}
+
+loadProducts();
 
 </script>
 </body>
