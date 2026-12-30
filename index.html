@@ -133,7 +133,6 @@ async function adminLogin() {
   }
 
   message.textContent = "Login successful!";
-}
 
 async function orderWhatsApp(product, price, sizeId) {
   const size = document.getElementById(sizeId).value;
@@ -164,7 +163,7 @@ async function orderWhatsApp(product, price, sizeId) {
 
   const whatsappMessage =
     "Hello MALKUZS!\n\n" +
-    "Customer: " + customerName + "\n" +
+    "Customer: " + customerName.trim() + "\n" +
     "Phone: " + phone + "\n" +
     "Product: " + product + "\n" +
     "Size: " + size + "\n" +
@@ -175,14 +174,6 @@ async function orderWhatsApp(product, price, sizeId) {
     "https://wa.me/919539272225?text=" +
     encodeURIComponent(whatsappMessage);
 
-  const whatsappTab = window.open("about:blank", "_blank");
-
-  if (!whatsappTab) {
-    alert("Please allow pop-ups in Safari.");
-    return;
-  }
-
-  
   const { error } = await supabaseClient
     .from("orders")
     .insert({
@@ -194,14 +185,13 @@ async function orderWhatsApp(product, price, sizeId) {
     });
 
   if (error) {
-    whatsappTab.close();
     alert("Order save failed: " + error.message);
     return;
   }
 
-  whatsappTab.location.href = whatsappURL;
-
+  window.location.href = whatsappURL;
 }
+
 async function loadProducts() {
   const collection = document.getElementById("collectionList");
   const arrivals = document.getElementById("newArrivalsList");
