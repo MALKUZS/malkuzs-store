@@ -133,6 +133,7 @@ async function adminLogin() {
   }
 
   message.textContent = "Login successful!";
+  window.location.href = "admin.html";
 }
 async function orderWhatsApp(product, price, sizeId) {
   const size = document.getElementById(sizeId).value;
